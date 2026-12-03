@@ -4,7 +4,7 @@
 sequences avoiding a pair or triple of length-3 patterns*, Discrete Mathematics 348(6) (2025) 114438,
 doi:10.1016/j.disc.2025.114438.**
 
-Author: Nathan Orlando Gowda (Universitas Padjadjaran). Note: [paper/gowda_weak_ascent_triples.pdf](paper/gowda_weak_ascent_triples.pdf).
+Author: Nathan Orlando Gowda (Universitas Padjadjaran). Zenodo: [doi:10.5281/zenodo.24770105](https://doi.org/10.5281/zenodo.24770105). Note: [paper/gowda_weak_ascent_triples.pdf](paper/gowda_weak_ascent_triples.pdf).
 
 ## Result
 
