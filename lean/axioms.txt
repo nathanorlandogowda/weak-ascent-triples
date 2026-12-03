@@ -1,0 +1,5 @@
+Lean (version 4.36.0), plain core Lean, no Mathlib, all proofs by `decide +kernel`:
+'WeakAscent.counts_B' depends on axioms: [propext]
+'WeakAscent.not_wilf_equivalent' depends on axioms: [propext]
+'WeakAscent.unique_prefix' depends on axioms: [propext]
+Control: replacing counts_B's value by the paper's 1,2,4,5,2,1 makes Lean reject the file.

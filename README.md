@@ -32,6 +32,7 @@ the paper's Section 5 all hold numerically up to length 16, which suggests WAS�
 | Comparison of all 286 triples with the paper's Table 4 | browser-based JavaScript enumeration (not included) | n ≤ 10 |
 | Open equivalences of the paper's Section 5 | `code/was.c` | n ≤ 16 (`data/brute16.txt`) |
 | Hand proof (table of all one-letter extensions) | `paper/` | n ≤ 6 |
+| Kernel-checked proof: counts of {000,012,100} and {000,012,102}, non-equivalence, and uniqueness of 1,2,4,5,1 among all 286 triples | `lean/WeakAscent.lean` (Lean 4, no Mathlib, `decide +kernel`; axioms: `propext` only) | n ≤ 6 |
 
 ## Reproduce
 
@@ -41,6 +42,7 @@ gcc -O2 -o was code/was.c
 ./was 8 000 012 102          # 1 2 4 5 2 1 0 0
 ./was 12 all3 > triples.txt  # 286 lines, 151 distinct sequences
 python code/verify_small.py 000 012 100
+lean lean/WeakAscent.lean   # Lean 4.36.0, takes about 10 seconds
 ```
 
 Computations and drafting were assisted by an AI system; all results were checked as described above.
