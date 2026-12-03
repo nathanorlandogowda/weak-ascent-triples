@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}{Conjecture}
+
+\title{A split Wilf class of weak ascent sequences avoiding three patterns:\\ the number of classes for triples is at least 151}
+\author{Nathan Orlando Gowda\\ \small Universitas Padjadjaran, Indonesia}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Callan and Mansour (Discrete Math.\ 348 (2025) 114438) showed that the number $\mathrm{WAS}_3$ of Wilf classes of weak ascent sequences avoiding a triple of length-$3$ patterns satisfies $150\le \mathrm{WAS}_3\le155$, and conjectured that $\mathrm{WAS}_3=150$. We show that the triple $\{000,012,100\}$ does not belong to the Wilf class in which it is listed (Class~21 of their Table~4): it is avoided by exactly one weak ascent sequence of length $5$ and none of length $6$, while the other members of that class are avoided by two and one. Hence $\mathrm{WAS}_3\ge151$ and the conjectured value $150$ is not correct. The proof is a short hand check, confirmed by three independent programs. All other entries for pairs and triples agree with the paper, and numerical evidence up to length $16$ suggests $\mathrm{WAS}_3=151$.
+\end{abstract}
+
+\section{Setting}
+
+A \emph{weak ascent sequence} is a sequence $a_1a_2\cdots a_n$ of nonnegative integers with $a_1=0$ and $a_i\le 1+\operatorname{wasc}(a_1\cdots a_{i-1})$ for $2\le i\le n$, where $\operatorname{wasc}$ counts the positions $j$ with $a_j\le a_{j+1}$~\cite{BCD}. A sequence \emph{contains} a pattern $p$ (a word over $\{0,1,2\}$) if some subsequence of length $3$ is order-isomorphic to $p$, and otherwise \emph{avoids} it. For a set $B$ of patterns, $\mathrm{WA}_n(B)$ is the set of weak ascent sequences of length $n$ avoiding every pattern in $B$. Two sets $B,B'$ are \emph{WA-Wilf-equivalent} if $|\mathrm{WA}_n(B)|=|\mathrm{WA}_n(B')|$ for all $n$~\cite{BMR,CM}.
+
+Callan and Mansour~\cite{CM} sorted the $\binom{13}{3}=286$ triples of length-$3$ patterns into Wilf classes and proved $150\le\mathrm{WAS}_3\le155$ \cite[Theorem~1.1]{CM}. They proposed:
+
+\begin{conjecture}[{\cite[Conjecture~1.2]{CM}}]
+$\mathrm{WAS}_2=59$ and $\mathrm{WAS}_3=150$.
+\end{conjecture}
+
+In \cite[Table~4]{CM}, Class~21 consists of the five triples $\{000,012,x\}$ with $x\in\{100,102,120,201,210\}$, with counting sequence $1,2,4,5,2,1,0,0,\dots$.
+
+\section{The result}
+
+\begin{proposition}\label{prop}
+For $B=\{000,012,100\}$,
+\[
+\bigl(|\mathrm{WA}_n(B)|\bigr)_{n\ge1}=1,2,4,5,1,0,0,\dots,
+\]
+with $\mathrm{WA}_5(B)=\{00221\}$. For $B'=\{000,012,102\}$, $\mathrm{WA}_5(B')=\{00211,00221\}$ and $\mathrm{WA}_6(B')=\{002211\}$.
+\end{proposition}
+
+\begin{proof}
+A prefix of a weak ascent sequence is a weak ascent sequence, and a prefix of a sequence avoiding $B$ avoids $B$. So every element of $\mathrm{WA}_{n+1}(B)$ is an element of $\mathrm{WA}_n(B)$ followed by one admissible letter $x\in\{0,\dots,\operatorname{wasc}+1\}$. The lists for $n\le4$ are
+$\{0\}$, $\{00,01\}$, $\{001,002,010,011\}$ and $\{0011,0021,0022,0101,0110\}$; they are easily checked by hand. Table~\ref{tab:ext} shows every one-letter extension of the five sequences of length $4$ and of $00221$, with an occurrence of a pattern of $B$ whenever there is one. Only $00221$ survives at length $5$, and nothing survives at length $6$, hence nothing at any larger length.
+
+For $B'$: the length-$3$ subsequences of $00211$ have patterns $001,011,021,100$ only, and those of $002211$ have patterns $001,011,021,100,110$ only; none of these lies in $B'$, so both sequences avoid $B'$ (but $00211$ and $002211$ contain $100\in B$, through $2,1,1$). The remaining claims for $B'$ are part of \cite[Table~4]{CM} and were also confirmed by computer.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+prefix (wasc) & $x$ & occurrence of a pattern of $B=\{000,012,100\}$\\
+\midrule
+$0011$ (3) & $0,1,2,3,4$ & $000$ ($000$), $000$ ($111$), $012$ ($012$), $012$ ($013$), $012$ ($014$)\\
+$0021$ (2) & $0,1,2,3$ & $000$ ($000$), $100$ ($211$), $012$ ($012$), $012$ ($023$)\\
+$0022$ (3) & $0,1,2,3,4$ & $000$ ($000$), \textbf{none: $00221$}, $000$ ($222$), $012$ ($023$), $012$ ($024$)\\
+$0101$ (2) & $0,1,2,3$ & $000$ ($000$), $000$ ($111$), $012$ ($012$), $012$ ($013$)\\
+$0110$ (2) & $0,1,2,3$ & $000$ ($000$), $000$ ($111$), $012$ ($012$), $012$ ($013$)\\
+$00221$ (3) & $0,1,2,3,4$ & $000$ ($000$), $100$ ($211$), $012$ ($012$), $012$ ($023$), $012$ ($024$)\\
+\bottomrule
+\end{tabular}
+\caption{All one-letter extensions of the avoiders of length $4$ and $5$. Each entry gives a pattern of $B$ and the letters of one occurrence.}\label{tab:ext}
+\end{table}
+
+\begin{theorem}
+$\{000,012,100\}$ is not WA-Wilf-equivalent to the other four triples of Class~21 of \cite[Table~4]{CM}, and $\mathrm{WAS}_3\ge151$. In particular $\mathrm{WAS}_3\ne150$, so the second part of \cite[Conjecture~1.2]{CM} does not hold.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop}, $|\mathrm{WA}_5(\{000,012,100\})|=1\neq2=|\mathrm{WA}_5(\{000,012,102\})|$. The counting sequence $1,2,4,5,1,0,\dots$ also differs from the counting sequence of every other class in \cite[Table~4]{CM} (it is the only one with fifth term $1$ after $1,2,4,5$; we also checked this by computer), so $\{000,012,100\}$ forms a class of its own, and the number of distinct counting sequences among the $286$ triples is at least one more than the $150$ of \cite{CM}.
+\end{proof}
+
+With this change the argument of \cite[Theorem~1.1]{CM} gives $151\le\mathrm{WAS}_3\le156$. The equivalences that \cite{CM} leaves open are not affected.
+
+\section{Computational confirmation}
+
+\begin{enumerate}
+\item A C program enumerating weak ascent sequences depth-first, with an incremental pattern test, computed $|\mathrm{WA}_n(B)|$ for all $78$ pairs, $286$ triples and $715$ quadruples for $n\le12$. Pairs give $59$ distinct sequences and quadruples $228$, in agreement with \cite{CM} and with Callan and Mansour's quadruple paper~\cite{CMq}. Triples give $151$ distinct sequences, and $1,2,4,5,1,0,\dots$ occurs for $\{000,012,100\}$ only.
+\item A Python program generating all weak ascent sequences without pruning and testing all index triples listed the avoiders explicitly, giving exactly the lists of Proposition~\ref{prop}.
+\item A third, browser-based JavaScript enumeration (not included in the repository) of all weak ascent sequences of length $\le10$ compared all $286$ triples with \cite[Table~4]{CM}; the only difference is $\{000,012,100\}$.
+\item The open equivalences of \cite[Section~5]{CM} were checked to length $16$ (for example, $\{102,110\}$ and $\{102,120\}$ both give $195{,}892{,}565$ at $n=16$). They all hold numerically, which suggests $\mathrm{WAS}_2=59$ and $\mathrm{WAS}_3=151$.
+\end{enumerate}
+Code and data: \url{https://github.com/nathanorlandogowda/weak-ascent-triples}.
+
+\paragraph{Acknowledgement.} Computations and drafting were assisted by an AI system; all results were checked as described above.
+
+\begin{thebibliography}{9}
+\bibitem{BCD} B.~B\'enyi, A.~Claesson and M.~Dukes, Weak ascent sequences and related combinatorial structures, \emph{European J. Combin.} 108 (2023) 103633.
+\bibitem{BMR} B.~B\'enyi, T.~Mansour and J.~L. Ram\'irez, Pattern avoidance in weak ascent sequences, \emph{Discrete Math. Theor. Comput. Sci.} 26(1) (2024), Article 12273.
+\bibitem{CM} D.~Callan and T.~Mansour, Wilf classes for weak ascent sequences avoiding a pair or triple of length-3 patterns, \emph{Discrete Math.} 348(6) (2025) 114438, doi:10.1016/j.disc.2025.114438.
+\bibitem{CMq} D.~Callan and T.~Mansour, Ascent sequences and weak ascent sequences avoiding a quadruple of length-3 patterns, \emph{Integers} 25 (2025) \#A80.
+\end{thebibliography}
+
+\end{document}
